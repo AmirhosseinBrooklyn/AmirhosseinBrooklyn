@@ -123,7 +123,7 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 
 <p align="center">
   <a href="https://t.me/BrooklynThoughts"><img src="assets/social-telegram.svg" alt="Telegram: BrooklynThoughts"></a>
-  <a href="https://twitter.com/BrooklynNewGen"><img src="assets/social-x.svg" alt="X: BrooklynNewGen"></a>
+  <a href="https://twitter.com/BrooklynNewGen"><img src="assets/social-x.svg" alt="Twitter: BrooklynNewGen"></a>
   <a href="https://github.com/AmirhosseinBrooklyn"><img src="assets/social-github.svg" alt="GitHub: AmirhosseinBrooklyn"></a>
 </p>
 
