@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="310" viewBox="0 0 450 310" role="img">
   <title>Language footprint</title>
-  <desc>Python: 89.3%. JavaScript: 10.7%</desc>
+  <desc>PHP: 64.4%. JavaScript: 17.5%. CSS: 16.0%. Python: 1.6%. HTML: 0.5%</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; fill: #e6edf3; }
     .muted { fill: #919ba8; }
@@ -12,16 +12,28 @@
   <rect x=".5" y=".5" width="449" height="309" rx="10" class="grid"/>
   <text x="24" y="32" font-size="15" font-weight="600">Language footprint</text>
   <text x="24" y="53" class="muted" font-size="11">Public original repositories · by code size</text>
-  <circle cx="116" cy="158" r="68" fill="none" stroke="#a97bff" stroke-width="23" stroke-dasharray="378.479 427.257" stroke-dashoffset="-0.000" transform="rotate(-90 116 158)" class="enter"/>
+  <circle cx="116" cy="158" r="68" fill="none" stroke="#a97bff" stroke-width="23" stroke-dasharray="272.089 427.257" stroke-dashoffset="-0.000" transform="rotate(-90 116 158)" class="enter"/>
   <rect x="223" y="90" width="8" height="8" rx="2" fill="#a97bff"/>
-  <text x="241" y="98" font-size="13">Python</text>
-  <text x="417" y="98" text-anchor="end" font-size="13" class="muted">89.3%</text>
-  <circle cx="116" cy="158" r="68" fill="none" stroke="#f1e05a" stroke-width="23" stroke-dasharray="42.777 427.257" stroke-dashoffset="-381.479" transform="rotate(-90 116 158)" class="enter"/>
+  <text x="241" y="98" font-size="13">PHP</text>
+  <text x="417" y="98" text-anchor="end" font-size="13" class="muted">64.4%</text>
+  <circle cx="116" cy="158" r="68" fill="none" stroke="#f1e05a" stroke-width="23" stroke-dasharray="71.762 427.257" stroke-dashoffset="-275.089" transform="rotate(-90 116 158)" class="enter"/>
   <rect x="223" y="116" width="8" height="8" rx="2" fill="#f1e05a"/>
   <text x="241" y="124" font-size="13">JavaScript</text>
-  <text x="417" y="124" text-anchor="end" font-size="13" class="muted">10.7%</text>
-  <text x="116" y="156" text-anchor="middle" font-size="24" font-weight="600">2</text>
+  <text x="417" y="124" text-anchor="end" font-size="13" class="muted">17.5%</text>
+  <circle cx="116" cy="158" r="68" fill="none" stroke="#58a6ff" stroke-width="23" stroke-dasharray="65.516 427.257" stroke-dashoffset="-349.851" transform="rotate(-90 116 158)" class="enter"/>
+  <rect x="223" y="142" width="8" height="8" rx="2" fill="#58a6ff"/>
+  <text x="241" y="150" font-size="13">CSS</text>
+  <text x="417" y="150" text-anchor="end" font-size="13" class="muted">16.0%</text>
+  <circle cx="116" cy="158" r="68" fill="none" stroke="#f78166" stroke-width="23" stroke-dasharray="4.970 427.257" stroke-dashoffset="-418.366" transform="rotate(-90 116 158)" class="enter"/>
+  <rect x="223" y="168" width="8" height="8" rx="2" fill="#f78166"/>
+  <text x="241" y="176" font-size="13">Python</text>
+  <text x="417" y="176" text-anchor="end" font-size="13" class="muted">1.6%</text>
+  <circle cx="116" cy="158" r="68" fill="none" stroke="#7b83c4" stroke-width="23" stroke-dasharray="1.698 427.257" stroke-dashoffset="-424.993" transform="rotate(-90 116 158)" class="enter"/>
+  <rect x="223" y="194" width="8" height="8" rx="2" fill="#7b83c4"/>
+  <text x="241" y="202" font-size="13">HTML</text>
+  <text x="417" y="202" text-anchor="end" font-size="13" class="muted">0.5%</text>
+  <text x="116" y="156" text-anchor="middle" font-size="24" font-weight="600">5</text>
   <text x="116" y="177" text-anchor="middle" class="muted" font-size="11">languages</text>
   <text x="24" y="274" class="muted" font-size="11">Forks excluded. Percentages are based on code size.</text>
-  <text x="24" y="291" class="muted" font-size="10">Updated 09 Dec 2026</text>
+  <text x="24" y="291" class="muted" font-size="10">Updated 10 Dec 2026</text>
 </svg>
