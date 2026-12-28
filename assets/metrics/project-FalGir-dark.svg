@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="164" viewBox="0 0 450 164" role="img">
+  <title>FalGir</title>
+  <desc>Open the Divan of Hafez in 3D and let a poem find you. Explore all 495 ghazals with Persian interpretations and audio recitations, share your reading as an illustrated card, or take the poetry offline.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Tahoma, sans-serif; fill: #e6edf3; }
+    .muted { fill: #919ba8; }
+  </style>
+  <rect x=".5" y=".5" width="449" height="153" rx="10" fill="none" stroke="#30363d"/>
+  <text x="24" y="32" font-size="15" font-weight="600">FalGir</text>
+  <text x="426" y="32" text-anchor="end" class="muted" font-size="11">Fork of 0xramin/FalGir</text>
+  <text x="24" y="61" class="muted" font-size="13">Open the Divan of Hafez in 3D and let a poem find you.</text>
+  <text x="24" y="81" class="muted" font-size="13">Explore all 495 ghazals with Persian interpretations and</text>
+  <text x="24" y="101" class="muted" font-size="13">audio recitations, share your reading as an illustrated…</text>
+  <circle cx="29" cy="130" r="5" fill="#f1e05a"/>
+  <text x="41" y="134" font-size="12" xml:space="preserve">JavaScript  ·  ★ 3</text>
+  <text x="426" y="134" text-anchor="end" class="muted" font-size="11">Updated 22 Dec 2026</text>
+</svg>
