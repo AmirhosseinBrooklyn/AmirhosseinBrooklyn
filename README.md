@@ -78,6 +78,24 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 ## 🚀 Projects & Experiments
 
 <!-- auto:projects:start -->
+<p align="center">
+<a href="https://github.com/AmirhosseinBrooklyn/JoJo"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics/project-JoJo-dark.svg">
+  <img src="assets/metrics/project-JoJo-light.svg" alt="JoJo: JoJo (جوجو) is a modern, feature-rich VPN client that&#x27;s fast, unlimited, secure, and completely free." width="400">
+</picture></a>
+<a href="https://github.com/AmirhosseinBrooklyn/naghmehr-pardakht"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics/project-naghmehr-pardakht-dark.svg">
+  <img src="assets/metrics/project-naghmehr-pardakht-light.svg" alt="naghmehr-pardakht: 💳 نغمه‌پرداخت: افزونه ووکامرس برای دریافت رسید کارت‌به‌کارت، تأیید توسط واحد مالی و ساخت خودکار سفارش | کاوه‌نگار، تلگرام، راست‌به‌چپ" width="400">
+</picture></a>
+<a href="https://github.com/AmirhosseinBrooklyn/chaparyar"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics/project-chaparyar-dark.svg">
+  <img src="assets/metrics/project-chaparyar-light.svg" alt="chaparyar: Self-hosted Telegram userbot for personal account automation: queued broadcasts, keyword auto-replies and SQLite storage (Python, Pyrogram)." width="400">
+</picture></a>
+<a href="https://github.com/AmirhosseinBrooklyn/parsi-tools"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/metrics/project-parsi-tools-dark.svg">
+  <img src="assets/metrics/project-parsi-tools-light.svg" alt="parsi-tools: A free, lightweight, open-source collection of useful Persian text, date, and everyday productivity tools." width="400">
+</picture></a>
+</p>
 <!-- auto:projects:end -->
 
 [![Browse all repositories](assets/repositories-cta.svg)](https://github.com/AmirhosseinBrooklyn?tab=repositories)
@@ -89,6 +107,11 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 ## 🕒 Recent Activity
 
 <!-- auto:activity:start -->
+- **22 Dec 2026** · Opened issue [افزودن ۲۰ نمونهٔ درست‌نویسی به آزمون‌های نیم‌فاصله](https://github.com/AmirhosseinBrooklyn/parsi-tools/issues/6) in [parsi-tools](https://github.com/AmirhosseinBrooklyn/parsi-tools)
+- **22 Dec 2026** · Pushed 4 commits to [chaparyar](https://github.com/AmirhosseinBrooklyn/chaparyar)
+- **22 Dec 2026** · Pushed 1 commit to [naghmehr-pardakht](https://github.com/AmirhosseinBrooklyn/naghmehr-pardakht)
+- **19 Dec 2026** · Created [chaparyar](https://github.com/AmirhosseinBrooklyn/chaparyar)
+- **19 Dec 2026** · Forked [FalGir](https://github.com/AmirhosseinBrooklyn/FalGir)
 <!-- auto:activity:end -->
 
 <!-- Work -->
