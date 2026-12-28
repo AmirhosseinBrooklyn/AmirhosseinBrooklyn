@@ -84,10 +84,11 @@ def projects_markdown(projects):
     for repo in projects:
         path = f"assets/metrics/project-{repo['name']}"
         alt = escape(f"{repo['name']}: {repo['description'] or 'public repository'}", quote=True)
+        # Each card stays on one line: GitHub underlines any whitespace inside a link.
         cards.append(
-            f'<a href="{escape(repo["url"], quote=True)}"><picture>\n'
-            f'  <source media="(prefers-color-scheme: dark)" srcset="{path}-dark.svg">\n'
-            f'  <img src="{path}-light.svg" alt="{alt}" width="400">\n'
+            f'<a href="{escape(repo["url"], quote=True)}"><picture>'
+            f'<source media="(prefers-color-scheme: dark)" srcset="{path}-dark.svg">'
+            f'<img src="{path}-light.svg" alt="{alt}" width="400">'
             "</picture></a>")
     return '<p align="center">\n' + "\n".join(cards) + "\n</p>" if cards else ""
 
