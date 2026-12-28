@@ -88,20 +88,6 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 
 [![Browse all repositories](assets/repositories-cta.svg)](https://github.com/AmirhosseinBrooklyn?tab=repositories)
 
-**Also on the web:** [24FM.ir](https://24FM.ir) · [PremPass.ir](https://PremPass.ir)
-
-<!-- Activity -->
-
-## 🕒 Recent Activity
-
-<!-- auto:activity:start -->
-- **22 Dec 2026** · Opened issue [افزودن ۲۰ نمونهٔ درست‌نویسی به آزمون‌های نیم‌فاصله](https://github.com/AmirhosseinBrooklyn/parsi-tools/issues/6) in [parsi-tools](https://github.com/AmirhosseinBrooklyn/parsi-tools)
-- **22 Dec 2026** · Pushed 4 commits to [chaparyar](https://github.com/AmirhosseinBrooklyn/chaparyar)
-- **22 Dec 2026** · Pushed 1 commit to [naghmehr-pardakht](https://github.com/AmirhosseinBrooklyn/naghmehr-pardakht)
-- **19 Dec 2026** · Created [chaparyar](https://github.com/AmirhosseinBrooklyn/chaparyar)
-- **19 Dec 2026** · Forked [FalGir](https://github.com/AmirhosseinBrooklyn/FalGir)
-<!-- auto:activity:end -->
-
 <!-- Work -->
 
 ## ✨ A Little More About My Work
@@ -140,7 +126,7 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 </picture>
 </p>
 
-<sub>Projects, activity and statistics refresh automatically from public data. Language shares are based on code size. The radar covers the past 365 days, with the current public repository count shown separately.</sub>
+<sub>Projects and statistics refresh automatically from public data. Language shares are based on code size. The radar covers the past 365 days, with the current public repository count shown separately.</sub>
 
 <!-- Contact -->
 
