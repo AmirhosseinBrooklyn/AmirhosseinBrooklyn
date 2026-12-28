@@ -53,12 +53,7 @@ def public_repositories(user, token):
         page += 1
 
 
-def graphql(query, user, token, now):
-    variables = {
-        "user": user,
-        "from": (now - timedelta(days=365)).isoformat(timespec="seconds"),
-        "to": now.isoformat(timespec="seconds"),
-    }
+def graphql(query, token, **variables):
     data, _ = github("/graphql", token, {"query": query, "variables": variables})
     if data.get("errors"):
         raise RuntimeError(f"GitHub rejected the query: {data['errors'][0]['message']}")
@@ -73,7 +68,12 @@ def recent_contributions(user, token, now):
         f"{fields}"
         " } } }"
     )
-    collection = graphql(query, user, token, now)["contributionsCollection"]
+    variables = {
+        "user": user,
+        "from": (now - timedelta(days=365)).isoformat(timespec="seconds"),
+        "to": now.isoformat(timespec="seconds"),
+    }
+    collection = graphql(query, token, **variables)["contributionsCollection"]
     return {label: collection[field] for label, field in CONTRIBUTION_FIELDS.items()}
 
 
@@ -148,7 +148,7 @@ def main():
     args = parser.parse_args()
     owner, token = os.environ["PROFILE_OWNER"], os.environ["GH_TOKEN"]
     data = collect(owner, token)
-    readme_data = graphql(README_QUERY, owner, token, datetime.now(timezone.utc))
+    readme_data = graphql(README_QUERY, token, user=owner)
     ET.register_namespace("", SVG)
     for name in ("followers", "stars", "views"):
         update_badge(METRICS / f"{name}-pill.svg", data[name])

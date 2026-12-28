@@ -147,8 +147,14 @@ def project_card(repo, theme):
         f'  <text {side} y="{61 + index * 20}" class="muted" font-size="13">{escape(line)}</text>'
         for index, line in enumerate(lines))
 
-    language = repo["primaryLanguage"] or {"name": "Mixed", "color": None}
-    footer = f'{language["name"]}  ·  ★ {repo["stargazerCount"]:,}'
+    language = repo["primaryLanguage"]
+    stars = f'★ {repo["stargazerCount"]:,}'
+    if language:
+        footer = (f'  <circle cx="29" cy="130" r="5" fill="{language["color"] or muted}"/>\n'
+                  f'  <text x="41" y="134" font-size="12" xml:space="preserve">'
+                  f'{escape(language["name"])}  ·  {stars}</text>')
+    else:
+        footer = f'  <text x="24" y="134" font-size="12">{stars}</text>'
     pushed = datetime.fromisoformat(repo["pushedAt"].replace("Z", "+00:00")).strftime("%d %b %Y")
     origin = ""
     if repo["isFork"]:
@@ -166,8 +172,7 @@ def project_card(repo, theme):
   <rect x=".5" y=".5" width="449" height="153" rx="10" fill="none" stroke="{border}"/>
   <text x="24" y="32" font-size="15" font-weight="600">{escape(repo["name"])}</text>
 {origin}{description}
-  <circle cx="29" cy="130" r="5" fill="{language["color"] or muted}"/>
-  <text x="41" y="134" font-size="12" xml:space="preserve">{escape(footer)}</text>
+{footer}
   <text x="426" y="134" text-anchor="end" class="muted" font-size="11">Updated {pushed}</text>
 </svg>
 """
