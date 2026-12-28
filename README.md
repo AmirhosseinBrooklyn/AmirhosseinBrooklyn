@@ -77,7 +77,21 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 
 ## 🚀 Projects & Experiments
 
+<!-- auto:projects:start -->
+<!-- auto:projects:end -->
+
 [![Browse all repositories](assets/repositories-cta.svg)](https://github.com/AmirhosseinBrooklyn?tab=repositories)
+
+**Also on the web:** [24FM.ir](https://24FM.ir) · [PremPass.ir](https://PremPass.ir)
+
+<!-- Activity -->
+
+## 🕒 Recent Activity
+
+<!-- auto:activity:start -->
+<!-- auto:activity:end -->
+
+<!-- Work -->
 
 ## ✨ A Little More About My Work
 
@@ -115,7 +129,7 @@ I build systems, shape ideas into useful products, and turn complex topics into 
 </picture>
 </p>
 
-<sub>Statistics use public data. Language shares are based on code size. The radar covers the past 365 days, with the current public repository count shown separately.</sub>
+<sub>Projects, activity and statistics refresh automatically from public data. Language shares are based on code size. The radar covers the past 365 days, with the current public repository count shown separately.</sub>
 
 <!-- Contact -->
 
