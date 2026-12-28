@@ -1,6 +1,9 @@
-from datetime import date
+from datetime import date, datetime
 from html import escape
 import math
+import re
+import textwrap
+import unicodedata
 
 PALETTE = ("#a97bff", "#f1e05a", "#58a6ff", "#f78166", "#7b83c4", "#89929b")
 THEMES = {
@@ -123,9 +126,79 @@ def radar(values, repository_count, theme):
                 description, theme, "\n".join(body))
 
 
+# Featured project cards
+
+def is_rtl(text):
+    for char in text:
+        direction = unicodedata.bidirectional(char)
+        if direction in ("R", "AL"):
+            return True
+        if direction == "L":
+            return False
+    return False
+
+
+def project_card(repo, theme):
+    foreground, muted, border = THEMES[theme]
+    text = " ".join((repo["description"] or "No description yet.").split())
+    lines = textwrap.wrap(text, 58, max_lines=3, placeholder="…")
+    side = 'x="426" direction="rtl"' if is_rtl(text) else 'x="24"'
+    description = "\n".join(
+        f'  <text {side} y="{61 + index * 20}" class="muted" font-size="13">{escape(line)}</text>'
+        for index, line in enumerate(lines))
+
+    language = repo["primaryLanguage"] or {"name": "Mixed", "color": None}
+    footer = f'{language["name"]}  ·  ★ {repo["stargazerCount"]:,}'
+    pushed = datetime.fromisoformat(repo["pushedAt"].replace("Z", "+00:00")).strftime("%d %b %Y")
+    origin = ""
+    if repo["isFork"]:
+        parent = (repo["parent"] or {}).get("nameWithOwner")
+        label = f"Fork of {parent}" if parent and len(parent) < 32 else "Fork"
+        origin = f'  <text x="426" y="32" text-anchor="end" class="muted" font-size="11">{escape(label)}</text>\n'
+    # The 10px below the border keeps stacked cards apart on phones.
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="450" height="164" viewBox="0 0 450 164" role="img">
+  <title>{escape(repo["name"])}</title>
+  <desc>{escape(text)}</desc>
+  <style>
+    text {{ font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Tahoma, sans-serif; fill: {foreground}; }}
+    .muted {{ fill: {muted}; }}
+  </style>
+  <rect x=".5" y=".5" width="449" height="153" rx="10" fill="none" stroke="{border}"/>
+  <text x="24" y="32" font-size="15" font-weight="600">{escape(repo["name"])}</text>
+{origin}{description}
+  <circle cx="29" cy="130" r="5" fill="{language["color"] or muted}"/>
+  <text x="41" y="134" font-size="12" xml:space="preserve">{escape(footer)}</text>
+  <text x="426" y="134" text-anchor="end" class="muted" font-size="11">Updated {pushed}</text>
+</svg>
+"""
+
+
+# Write files
+
+def write_project_cards(directory, projects):
+    expected = set()
+    for repo in projects:
+        for theme in THEMES:
+            path = directory / f"project-{repo['name']}-{theme}.svg"
+            path.write_text(project_card(repo, theme), encoding="utf-8")
+            expected.add(path)
+    for path in directory.glob("project-*.svg"):
+        if path not in expected:
+            path.unlink()
+
+
+def write_if_changed(path, svg):
+    """Skip a chart whose only difference is its date stamp, so quiet days need no commit."""
+    def undated(text):
+        return re.sub(r"Updated \d{2} \w{3} \d{4}", "", text)
+
+    if not path.exists() or undated(path.read_text(encoding="utf-8")) != undated(svg):
+        path.write_text(svg, encoding="utf-8")
+
+
 def write_charts(directory, data):
     for theme in THEMES:
-        (directory / f"languages-{theme}.svg").write_text(
-            donut(data["languages"], data["date"], theme), encoding="utf-8")
-        (directory / f"radar-{theme}.svg").write_text(
-            radar(data["contributions"], data["public_repos"], theme), encoding="utf-8")
+        write_if_changed(directory / f"languages-{theme}.svg",
+                         donut(data["languages"], data["date"], theme))
+        write_if_changed(directory / f"radar-{theme}.svg",
+                         radar(data["contributions"], data["public_repos"], theme))

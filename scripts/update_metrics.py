@@ -11,10 +11,12 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 from profile_charts import write_charts
+from profile_readme import QUERY as README_QUERY, update_readme
 
 API = "https://api.github.com"
 SVG = "http://www.w3.org/2000/svg"
 METRICS = Path("assets/metrics")
+README = Path("README.md")
 CONTRIBUTION_FIELDS = {
     "Commits": "totalCommitContributions",
     "Issues": "totalIssueContributions",
@@ -51,6 +53,18 @@ def public_repositories(user, token):
         page += 1
 
 
+def graphql(query, user, token, now):
+    variables = {
+        "user": user,
+        "from": (now - timedelta(days=365)).isoformat(timespec="seconds"),
+        "to": now.isoformat(timespec="seconds"),
+    }
+    data, _ = github("/graphql", token, {"query": query, "variables": variables})
+    if data.get("errors"):
+        raise RuntimeError(f"GitHub rejected the query: {data['errors'][0]['message']}")
+    return data["data"]["user"]
+
+
 def recent_contributions(user, token, now):
     fields = " ".join(CONTRIBUTION_FIELDS.values())
     query = (
@@ -59,15 +73,7 @@ def recent_contributions(user, token, now):
         f"{fields}"
         " } } }"
     )
-    variables = {
-        "user": user,
-        "from": (now - timedelta(days=365)).isoformat(timespec="seconds"),
-        "to": now.isoformat(timespec="seconds"),
-    }
-    data, _ = github("/graphql", token, {"query": query, "variables": variables})
-    if data.get("errors"):
-        raise RuntimeError(f"GitHub rejected the contributions query: {data['errors'][0]['message']}")
-    collection = data["data"]["user"]["contributionsCollection"]
+    collection = graphql(query, user, token, now)["contributionsCollection"]
     return {label: collection[field] for label, field in CONTRIBUTION_FIELDS.items()}
 
 
@@ -140,11 +146,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
-    data = collect(os.environ["PROFILE_OWNER"], os.environ["GH_TOKEN"])
+    owner, token = os.environ["PROFILE_OWNER"], os.environ["GH_TOKEN"]
+    data = collect(owner, token)
+    readme_data = graphql(README_QUERY, owner, token, datetime.now(timezone.utc))
     ET.register_namespace("", SVG)
     for name in ("followers", "stars", "views"):
         update_badge(METRICS / f"{name}-pill.svg", data[name])
     write_charts(METRICS, data)
+    update_readme(README, METRICS, readme_data, owner)
     args.summary.write_text(json.dumps(data), encoding="utf-8")
 
 
