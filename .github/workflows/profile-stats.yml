@@ -1,5 +1,6 @@
 name: Refresh profile statistics
 
+# Updates the SVGs in assets/metrics and the marked sections of README.md.
 on:
   schedule:
     - cron: "47 3 * * *"
@@ -23,13 +24,13 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Check out profile
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           fetch-depth: 0
 
       - name: Check out card renderer
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: pedrocatalao/github-cool-readme
           ref: 909e532bf5d2847b26d156b91c0d086e6e7781ae
@@ -37,11 +38,11 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
 
-      - name: Render badges and charts
+      - name: Render badges, charts and README sections
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ github.token }}
@@ -49,10 +50,18 @@ jobs:
           python3 scripts/update_metrics.py --summary "$RUNNER_TEMP/profile-summary.json"
           node scripts/render-overview.mjs "$RUNNER_TEMP/profile-summary.json"
 
-      - name: Publish updated SVGs
+      - name: Publish changes
         run: |
-          git add -- assets/metrics/
-          if git diff --cached --quiet; then
+          git add -- README.md assets/metrics/
+          changed="$(git diff --cached --name-only)"
+          if [ -z "$changed" ]; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          # The view counter moves almost daily. On its own it is published only on Mondays.
+          if [ "$changed" = "assets/metrics/views-pill.svg" ] \
+            && [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date -u +%u)" != "1" ]; then
+            echo "Only the view count changed; waiting for Monday"
             exit 0
           fi
           git config user.name "github-actions[bot]"
