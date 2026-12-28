@@ -17,7 +17,6 @@ MAX_PROJECTS = 4        # Repositories pinned on the profile come first, then th
 MAX_ACTIVITY = 5
 HIDDEN_REPOS = set()    # Repository names that should never be shown, e.g. {"old-test"}
 
-REPO = "nameWithOwner url isPrivate"
 QUERY = """
 query($user: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $user) {
@@ -33,24 +32,26 @@ query($user: String!, $from: DateTime!, $to: DateTime!) {
     }
     contributionsCollection(from: $from, to: $to) {
       commitContributionsByRepository(maxRepositories: 25) {
-        repository { REPO }
+        repository { ...repo }
         contributions(first: 1, orderBy: {field: OCCURRED_AT, direction: DESC}) {
           nodes { occurredAt commitCount }
         }
       }
       pullRequestContributions(first: 20, orderBy: {direction: DESC}) {
-        nodes { occurredAt pullRequest { title url repository { REPO } } }
+        nodes { occurredAt pullRequest { title url repository { ...repo } } }
       }
       issueContributions(first: 20, orderBy: {direction: DESC}) {
-        nodes { occurredAt issue { title url repository { REPO } } }
+        nodes { occurredAt issue { title url repository { ...repo } } }
       }
       repositoryContributions(first: 20, orderBy: {direction: DESC}) {
-        nodes { occurredAt repository { REPO isFork } }
+        nodes { occurredAt repository { ...repo isFork } }
       }
     }
   }
 }
-""".replace("REPO", REPO)
+
+fragment repo on Repository { nameWithOwner url isPrivate }
+"""
 
 
 def day(timestamp):
